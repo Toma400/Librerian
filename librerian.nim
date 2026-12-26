@@ -33,7 +33,11 @@ type
     # be minimally computationally requiring
     node_ref : Table[string, LibrerianNode] # copied during entry creation
 proc `$`* (le: LibrerianEntry): string =
-    return fmt"{le.name} | {map(le.tags, proc(t: LibrerianTag): string = t.name)}"
+    var nodes : string
+    for _, n in le.nodes:
+      case n.kind:
+        of LString: nodes &= &"\n ^ {n.name} : {n.value}"
+    return fmt"{le.name} | {map(le.tags, proc(t: LibrerianTag): string = t.name)}{nodes}"
 proc `$`* (ls: LibrerianShelf): string = 
     var entries : string
     for e in ls.entries: entries &= &"\n{e}"
@@ -44,14 +48,15 @@ proc `$`* (ls: LibrerianShelf): string =
     Count: {len(ls.entries)}{entries}
     """.unindent()
 
-proc newShelf* (data_table: Table[string, string]): LibrerianShelf =
+proc newShelf* (data_table: Table[string, string], node_ref: Table[string, LibrerianNode]): LibrerianShelf =
     # here could be something checking for keys and yielding copy/editing `data_table`
     # with items that would be later used? e.g. defining req fields (name?) and defaulting
     # for optional ones (e.g. descr)
     # todo: _node_ref_ setup!!
     new(result)
-    result.name  = data_table["name"]
-    result.descr = data_table["descr"]
+    result.name     = data_table["name"]
+    result.descr    = data_table["descr"]
+    result.node_ref = node_ref
 proc createTag* (ls: LibrerianShelf, tag_name: string) =
     add(ls.tags, LibrerianTag(
       name: tag_name
