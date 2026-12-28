@@ -73,9 +73,19 @@ proc addEntry* (ls: LibrerianShelf, e_name: string, tags: seq[string]) =
       nodes: ls.node_ref
     ))
 
-proc editNode* (le: LibrerianEntry, key: string) = # LibrerianValue? this one being unwrappeable?
-    # le.nodes[key] = ???
-    discard
+proc getShelfEntry* (ls: LibrerianShelf, nb: int): LibrerianEntry =
+    # todo: temporary, should get accesser some other way??
+    return ls.entries[nb]
+    
+proc editStringNode* (le: LibrerianEntry, key: string, edit_value: string) =
+    if le.nodes[key].kind == LString:
+      le.nodes[key].value = edit_value
+    else: raise newException(Exception, "Tried to edit non-LString node with LString node procedure! Node attempted: " & key)
+
+# proc editNode[T: LibrerianNodeType]* (le: LibrerianEntry, key: string, edit_value: LibrerianNodeType) = # LibrerianValue? this one being unwrappeable?
+#     case type(edit_value):
+#     of LString: le.nodes[key].value = edit_value
+#     discard
 
 # addEntry(quoteShelf, """
 #   O przyjaciołach. – Rozważ to tylko kiedyś sam z sobą, jak różne są uczucia, jak podzielone zdania, nawet między najbliższymi znajomymi; jak nawet te same zdania w głowach twych przyjaciół zajmują zupełnie inne miejsce lub posiadają zupełnie inną siłę niż w twojej; jak stokrotne zjawiają się powody do nieporozumienia, do wrogiego rozstania się. Po tym wszystkim powiesz do siebie: jak niepewnym jest grunt, na którym opierają się wszystkie nasze związki i przyjaźnie, jakże bliskie są chłodne ulewy lub złe pogody, jak osamotniony jest każdy człowiek! Jeśli kto wniknie w to, a oprócz tego w to także, że wszystkie zdania jego bliźnich, ich rodzaj i siła, równie są konieczne i nieodpowiedzialne jak ich postępki, posiądzie oko na tę wewnętrzną konieczność zdań, wypływającą z nierozwiązalnego splotu charakteru, zajęć, talentu, otoczenia – a tak wyzbędzie się może goryczy i ostrości uczucia, z jaką ów mędrzec zawołał: "Przyjaciele, nie ma wcale przyjaciół!". Powie raczej sobie: tak, są przyjaciele, ale błąd, złudzenie co do ciebie przyprowadziły ich ku tobie; prawie zawsze bowiem takie stosunki ludzkie opierają się na tym, że to lub owo nigdy nie zostanie wypowiedziane, a nawet, że nigdy o te rzeczy nie potrącą: lecz niechaj się potoczą te kamyczki, stacza się za nimi przyjaźń i pęka. Czyż są ludzie, którzy by nie byli śmiertelnie obrażeni, gdyby się dowiedzieli, co w gruncie rzeczy wiedzą o nich ich najbardziej zaufani przyjaciele? – Poznając siebie samych i patrząc na samą swą istotę jako na zmienną sferę mniemań i nastrojów, i tym samym ucząc się gardzić nią nieco, przywracamy z powrotem równowagę między sobą i innymi. Prawda to, że mamy słuszne przyczyny, każdego ze swych znajomych, choćby to byli ludzie najwięksi, mało szanować; ale równie słuszne, to uczucie zwrócić przeciw sobie samym. – Dlatego znosimy się wzajemnie, ponieważ znosimy samych siebie; a może dla każdego wybije kiedyś radośniejsza godzina, w której rzeknie:
