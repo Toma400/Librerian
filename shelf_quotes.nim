@@ -23,7 +23,7 @@ block TagRegistry:
     discard
 block Entries:
     addEntry(quoteShelf, "Heyo!", @[])
-    editStringNode(getShelfEntry(quoteShelf, 0), "author", "Toma400")
+    editStringNode(quoteShelf, 0, "author", "Toma400")
     discard
 # addEntry(quoteShelf, "Hello", @["Nietzsche"])
 # addEntry(quoteShelf, "Hi!!", @["Heidegger"])

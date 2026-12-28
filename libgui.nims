@@ -1,0 +1,2 @@
+--d:release
+--o:"Librerian.exe"

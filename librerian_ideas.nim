@@ -20,3 +20,5 @@ type
     case kind*: LibrerianNodeType
       of LString:
         discard
+
+zakupki

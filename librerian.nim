@@ -6,7 +6,7 @@ import std/tables
 type
   LibrerianNodeType* = enum
     LString
-  LibrerianNode* = ref object
+  LibrerianNode* = object
     name* : string
     case kind*: LibrerianNodeType
     of LString:
@@ -21,7 +21,7 @@ type
     # (could also be Table potentially to ensure easier comparisons?)
     nodes : Table[string, LibrerianNode]
   LibrerianShelf* = ref object
-    name    : string
+    name*   : string
     descr   : string
     tags    : seq[LibrerianTag]
     entries : seq[LibrerianEntry]
@@ -72,15 +72,24 @@ proc addEntry* (ls: LibrerianShelf, e_name: string, tags: seq[string]) =
       tags:  tag_checked,
       nodes: ls.node_ref
     ))
-
-proc getShelfEntry* (ls: LibrerianShelf, nb: int): LibrerianEntry =
-    # todo: temporary, should get accesser some other way??
-    return ls.entries[nb]
+    
+# template `addEntry`* (ls: LibrerianShelf, e_name: string, tags: seq[string], process: untyped) =
+#     # == SUGAR SYNTAX ==
+#     # addEntry(...):
+#     #   editNode()
+#     #   editNode()
+#     addEntry(ls, e_name, tags)
+#     ls.entries[len(ls.entries) - 1].process
     
 proc editStringNode* (le: LibrerianEntry, key: string, edit_value: string) =
     if le.nodes[key].kind == LString:
       le.nodes[key].value = edit_value
     else: raise newException(Exception, "Tried to edit non-LString node with LString node procedure! Node attempted: " & key)
+
+proc editStringNode* (ls: LibrerianShelf, nb: int, key: string, edit_value: string) =
+    if len(ls.entries) > nb:
+      editStringNode(ls.entries[nb], key, edit_value)
+    else: raise newException(Exception, "Tried to edit node out of bound.")
 
 # proc editNode[T: LibrerianNodeType]* (le: LibrerianEntry, key: string, edit_value: LibrerianNodeType) = # LibrerianValue? this one being unwrappeable?
 #     case type(edit_value):
